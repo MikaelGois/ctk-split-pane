@@ -5,6 +5,8 @@ A resizable two-pane widget for [CustomTkinter](https://github.com/TomSchimansky
 It provides a draggable divider with three grip dots, double-click reset,
 minimum pane sizes and Dark/Light appearance support.
 
+![Demo do CTkSplitPane](docs/demo.png)
+
 ```text
 ┌──────────────────────┬───────────────┐
 │                      │               │
