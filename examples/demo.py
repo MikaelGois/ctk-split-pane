@@ -1,4 +1,4 @@
-"""Demonstração do CTkSplitPane."""
+"""CTkSplitPane demo."""
 
 import customtkinter as ctk
 
@@ -12,8 +12,8 @@ app = ctk.CTk()
 app.title("CTkSplitPane — demo")
 app.geometry("900x600")
 
-barra = ctk.CTkFrame(app, fg_color="transparent")
-barra.pack(fill="x", padx=10, pady=(10, 0))
+toolbar = ctk.CTkFrame(app, fg_color="transparent")
+toolbar.pack(fill="x", padx=10, pady=(10, 0))
 
 split = CTkSplitPane(
     app,
@@ -27,51 +27,51 @@ split = CTkSplitPane(
 )
 split.pack(fill="both", expand=True, padx=10, pady=10)
 
-esquerda = ctk.CTkFrame(split.first, corner_radius=6)
-esquerda.pack(fill="both", expand=True)
+left = ctk.CTkFrame(split.first, corner_radius=6)
+left.pack(fill="both", expand=True)
 ctk.CTkLabel(
-    esquerda,
-    text="Primeiro painel\n(editor)",
+    left,
+    text="First pane\n(content)",
     font=ctk.CTkFont(size=18, weight="bold"),
 ).pack(expand=True)
 
-direita = ctk.CTkFrame(split.second, corner_radius=6)
-direita.pack(fill="both", expand=True)
+right = ctk.CTkFrame(split.second, corner_radius=6)
+right.pack(fill="both", expand=True)
 ctk.CTkLabel(
-    direita,
-    text="Segundo painel\n(estruturas)",
+    right,
+    text="Second pane\n(side panel)",
     font=ctk.CTkFont(size=16, weight="bold"),
 ).pack(expand=True)
 
-var_tema = ctk.IntVar(value=0)
+theme_var = ctk.IntVar(value=0)
 
 
-def alternar_tema():
-    ctk.set_appearance_mode("light" if var_tema.get() == 1 else "dark")
+def toggle_theme():
+    ctk.set_appearance_mode("light" if theme_var.get() == 1 else "dark")
 
 
 ctk.CTkButton(
-    barra,
-    text="Resetar (320)",
+    toolbar,
+    text="Reset (320)",
     width=120,
     command=lambda: split.reset(),
 ).pack(side="left", padx=4)
 ctk.CTkButton(
-    barra,
-    text="Ocultar/Mostrar",
+    toolbar,
+    text="Hide / Show",
     width=130,
     command=lambda: split.toggle_second(),
 ).pack(side="left", padx=4)
 ctk.CTkSwitch(
-    barra,
-    text="Tema claro",
-    variable=var_tema,
-    command=alternar_tema,
+    toolbar,
+    text="Light theme",
+    variable=theme_var,
+    command=toggle_theme,
 ).pack(side="left", padx=16)
 
 ctk.CTkLabel(
-    barra,
-    text="Arraste a divisória; duplo clique restaura o tamanho.",
+    toolbar,
+    text="Drag the divider; double-click resets the size.",
 ).pack(side="right")
 
 app.mainloop()
