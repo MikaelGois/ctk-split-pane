@@ -39,7 +39,8 @@ app.geometry("900x600")
 split = CTkSplitPane(
     app,
     orientation="horizontal",   # or "vertical"
-    initial=280,                # initial size of the second pane
+    flex="first",               # "first" or "second"
+    initial=280,                # initial size of the fixed pane
     default=280,                # size restored by double-click
     min_first=400,              # minimum size of the first pane
     min_second=220,             # minimum size of the second pane
@@ -58,17 +59,41 @@ app.mainloop()
 The content of each pane must be created inside `split.first` / `split.second`
 (or the aliases `split.pane_a` / `split.pane_b`).
 
+### Fixed sidebar
+
+Use `flex="second"` when the first pane should stay fixed and the second pane
+should take the remaining space:
+
+```python
+split = CTkSplitPane(
+    app,
+    flex="second",
+    initial=220,
+    default=220,
+    min_first=180,
+    min_second=500,
+)
+split.pack(fill="both", expand=True)
+
+sidebar = ctk.CTkFrame(split.first)
+sidebar.pack(fill="both", expand=True)
+
+content = ctk.CTkFrame(split.second)
+content.pack(fill="both", expand=True)
+```
+
 ## Features
 
 - Horizontal and vertical orientation.
+- Choose which pane flexes: `flex="first"` (default) or `flex="second"`.
 - Draggable divider.
 - Three vertical (or horizontal) grip dots as a visual indicator.
 - Resize cursor.
-- Double-click restores the default size.
+- Double-click restores the default size of the fixed pane.
 - Minimum size for each pane.
-- The second pane is never smaller than `min_second`.
-- The first pane keeps `min_first`; the second is limited to the available space.
-- Hide/show the second pane while preserving its current size.
+- The fixed pane never goes below its minimum.
+- The flexible pane is limited to the available space.
+- Hide/show either pane while preserving its current size.
 - Colors and theme integrated with CustomTkinter; accepts fixed colors or
   `(light, dark)` tuples.
 - `on_resize` and `on_reset` callbacks.
@@ -82,8 +107,9 @@ The content of each pane must be created inside `split.first` / `split.second`
 | Option | Default | Description |
 |---|---|---|
 | `orientation` | `"horizontal"` | `"horizontal"` or `"vertical"`. |
-| `initial` | `default` | Initial size of the second pane. |
-| `default` | `250` | Size restored by `reset()`/double-click. |
+| `flex` | `"first"` | Which pane takes the remaining space: `"first"` or `"second"`. |
+| `initial` | `default` | Initial size of the fixed pane. |
+| `default` | `250` | Fixed-pane size restored by `reset()`/double-click. |
 | `min_first` | `120` | Minimum size of the first pane. |
 | `min_second` | `120` | Minimum size of the second pane. |
 | `divider_width` | `10` | Divider thickness. |
@@ -92,7 +118,7 @@ The content of each pane must be created inside `split.first` / `split.second`
 | `grip_color` | `("#8a8a8a", "#9a9a9a")` | Grip color. |
 | `hover_color` | `("#c8c8c8", "#4a4a4a")` | Divider color on hover. |
 | `cursor` | automatic | Divider cursor. |
-| `on_resize` | `None` | Called with the new second-pane size. |
+| `on_resize` | `None` | Called with the new fixed-pane size. |
 | `on_reset` | `None` | Called after a reset. |
 | `first_pane_kwargs` | `None` | Extra options for the first pane `CTkFrame`. |
 | `second_pane_kwargs` | `None` | Extra options for the second pane `CTkFrame`. |
@@ -101,16 +127,19 @@ The content of each pane must be created inside `split.first` / `split.second`
 
 | Method | Description |
 |---|---|
+| `set_first_size(size)` | Sets the first-pane size (within limits). |
 | `set_second_size(size)` | Sets the second-pane size (within limits). |
+| `set_fixed_size(size)` | Sets the fixed-pane size directly. |
+| `get_first_size()` | Returns the current first-pane size. |
 | `get_second_size()` | Returns the current second-pane size. |
-| `reset()` | Restores the default size. |
-| `hide_second()` | Hides the second pane and divider. |
-| `show_second()` | Shows the second pane at its previous position. |
-| `toggle_second()` | Toggles hidden/visible. |
-| `set_default_size(size)` | Changes the default size. |
+| `get_fixed_size()` | Returns the fixed-pane size. |
+| `reset()` | Restores the default fixed-pane size. |
+| `hide_first()` / `show_first()` / `toggle_first()` | Hides/shows the first pane. |
+| `hide_second()` / `show_second()` / `toggle_second()` | Hides/shows the second pane. |
+| `set_default_size(size)` | Changes the default fixed-pane size. |
 | `set_min_second(size)` | Changes the second-pane minimum. |
 | `set_min_first(size)` | Changes the first-pane minimum. |
-| `is_second_visible` | Boolean property. |
+| `is_first_visible` / `is_second_visible` | Boolean properties. |
 | `first` / `second` | Internal frames where content should be created. |
 | `pane_a` / `pane_b` | Aliases for `first` / `second`. |
 
@@ -140,6 +169,7 @@ python -m venv .venv
 # source .venv/bin/activate # Linux/macOS
 pip install customtkinter
 python examples/demo.py
+python examples/sidebar_demo.py
 python -m unittest discover -s tests -v
 ```
 
@@ -149,8 +179,8 @@ On Linux, the graphical tests need a virtual display:
 xvfb-run -a python -m unittest discover -s tests -v
 ```
 
-Release process: see [PUBLISHING.md](PUBLISHING.md) (Portuguese).
+Release process: see [PUBLISHING.md](https://github.com/MikaelGois/ctk-split-pane/blob/main/PUBLISHING.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/MikaelGois/ctk-split-pane/blob/main/LICENSE).

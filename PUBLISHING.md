@@ -1,12 +1,12 @@
-# Publicação
+# Publishing
 
-O `publish.yml` publica no PyPI quando uma **release do GitHub** é publicada.
+`publish.yml` publishes to PyPI when a **GitHub release** is published.
 
-## 1. Configurar o PyPI Trusted Publishing
+## 1. Configure PyPI Trusted Publishing
 
-No PyPI, em **Publishing** → **Add a new pending publisher**:
+On PyPI, go to **Publishing** → **Add a new pending publisher**:
 
-| Campo | Valor |
+| Field | Value |
 |---|---|
 | PyPI Project Name | `ctk-split-pane` |
 | Owner | `MikaelGois` |
@@ -14,22 +14,20 @@ No PyPI, em **Publishing** → **Add a new pending publisher**:
 | Workflow name | `publish.yml` |
 | Environment name | `pypi` |
 
-Não é necessário criar um token manualmente; o workflow usa OIDC.
+No manual token is required; the workflow uses OIDC.
 
-## 2. Criar a release
+## 2. Create the release
 
 ```bash
 cd ctk-split-pane
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
-Depois, no GitHub, crie uma release a partir da tag `v0.1.0` e publique.
-O workflow `Publish to PyPI` roda e envia o pacote.
+Then create and publish a GitHub release from tag `v0.2.0`.
+The **Publish to PyPI** workflow runs and uploads the package.
 
-## 3. Alternativa manual
-
-Se preferir publicar do computador:
+## 3. Manual alternative
 
 ```bash
 python -m build
@@ -37,13 +35,12 @@ python -m twine check dist/*
 python -m twine upload dist/*
 ```
 
-Nesse caso, informe o token do PyPI no `twine` (não coloque o token no
-repositório).
+In this case, provide the PyPI token to `twine` (do not commit the token).
 
-## Checklist antes da release
+## Pre-release checklist
 
-- [ ] `python -m unittest discover -s tests -v` passando.
-- [ ] `README.md` atualizado se necessário.
-- [ ] Versão no `pyproject.toml` e no `CHANGELOG.md` iguais.
-- [ ] Build e `twine check` passando.
-- [ ] Trusted publisher configurado no PyPI.
+- [ ] `python -m unittest discover -s tests -v` passes.
+- [ ] `README.md` is up to date.
+- [ ] Version in `pyproject.toml` and `CHANGELOG.md` match.
+- [ ] Build and `twine check` pass.
+- [ ] Trusted publisher configured on PyPI.

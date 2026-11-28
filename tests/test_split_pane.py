@@ -58,6 +58,17 @@ class TestCTkSplitPane(unittest.TestCase):
         self.split.reset()
         self.assertEqual(self.split.get_second_size(), 320)
 
+    def test_ocultar_primeiro(self):
+        self.split.hide_first()
+        self.app.update()
+        self.assertFalse(self.split.is_first_visible)
+        self.assertEqual(self.split.get_first_size(), 0)
+        self.assertEqual(self.split.get_second_size(), 1000)
+        self.split.show_first()
+        self.app.update()
+        self.assertTrue(self.split.is_first_visible)
+        self.assertEqual(self.split.get_second_size(), 320)
+
     def test_tres_pontinhos(self):
         self.app.update()
         self.assertEqual(len(self.split._divider.find_all()), 3)
@@ -114,6 +125,145 @@ class TestVertical(unittest.TestCase):
     def test_minimo(self):
         self.split.set_second_size(50)
         self.assertEqual(self.split.get_second_size(), 150)
+
+
+class TestFlexSecond(unittest.TestCase):
+    def setUp(self):
+        ctk.set_appearance_mode("dark")
+        self.app = ctk.CTk()
+        self.app.geometry("1000x600")
+        self.split = CTkSplitPane(
+            self.app,
+            orientation="horizontal",
+            flex="second",
+            initial=220,
+            default=220,
+            min_first=180,
+            min_second=500,
+            divider_width=10,
+            grip="dots",
+        )
+        self.split.pack(fill="both", expand=True)
+        self.app.update()
+
+    def tearDown(self):
+        _destruir_app(self.app)
+
+    def test_tamanhos_iniciais(self):
+        self.assertEqual(self.split.get_first_size(), 220)
+        self.assertEqual(self.split.get_second_size(), 770)
+        self.assertEqual(self.split.get_fixed_size(), 220)
+        self.assertEqual(self.split.get_default_size(), 220)
+
+    def test_set_first_size(self):
+        self.split.set_first_size(300)
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 300)
+        self.assertEqual(self.split.get_second_size(), 690)
+
+        self.split.set_first_size(100)
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 180)
+        self.assertEqual(self.split.get_second_size(), 810)
+
+        self.split.set_first_size(900)
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 490)
+        self.assertEqual(self.split.get_second_size(), 500)
+
+    def test_set_second_size(self):
+        self.split.set_second_size(600)
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 390)
+        self.assertEqual(self.split.get_second_size(), 600)
+
+        self.split.set_second_size(100)
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 490)
+        self.assertEqual(self.split.get_second_size(), 500)
+
+    def test_reset(self):
+        self.split.set_first_size(400)
+        self.app.update()
+        self.split.reset()
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 220)
+        self.assertEqual(self.split.get_second_size(), 770)
+
+    def test_ocultar_primeiro(self):
+        self.split.hide_first()
+        self.app.update()
+        self.assertFalse(self.split.is_first_visible)
+        self.assertEqual(self.split.get_first_size(), 0)
+        self.assertEqual(self.split.get_second_size(), 1000)
+        self.split.show_first()
+        self.app.update()
+        self.assertTrue(self.split.is_first_visible)
+        self.assertEqual(self.split.get_first_size(), 220)
+        self.assertEqual(self.split.get_second_size(), 770)
+
+    def test_ocultar_segundo(self):
+        self.split.hide_second()
+        self.app.update()
+        self.assertFalse(self.split.is_second_visible)
+        self.assertEqual(self.split.get_first_size(), 1000)
+        self.assertEqual(self.split.get_second_size(), 0)
+        self.split.show_second()
+        self.app.update()
+        self.assertTrue(self.split.is_second_visible)
+        self.assertEqual(self.split.get_first_size(), 220)
+        self.assertEqual(self.split.get_second_size(), 770)
+
+    def test_arraste(self):
+        self.split._iniciar_arraste(SimpleNamespace(x_root=500))
+        self.split._arrastar(SimpleNamespace(x_root=400))
+        self.assertEqual(self.split.get_first_size(), 320)
+        self.split._arrastar(SimpleNamespace(x_root=1000))
+        self.assertEqual(self.split.get_first_size(), 180)
+        self.split._finalizar_arraste()
+
+    def test_tres_pontinhos(self):
+        self.app.update()
+        self.assertEqual(len(self.split._divider.find_all()), 3)
+
+
+class TestFlexSecondVertical(unittest.TestCase):
+    def setUp(self):
+        ctk.set_appearance_mode("dark")
+        self.app = ctk.CTk()
+        self.app.geometry("600x600")
+        self.split = CTkSplitPane(
+            self.app,
+            orientation="vertical",
+            flex="second",
+            initial=180,
+            default=180,
+            min_first=150,
+            min_second=300,
+            divider_width=10,
+            grip="dots",
+        )
+        self.split.pack(fill="both", expand=True)
+        self.app.update()
+
+    def tearDown(self):
+        _destruir_app(self.app)
+
+    def test_tamanhos_e_ocultar(self):
+        self.assertEqual(self.split.get_first_size(), 180)
+        self.assertEqual(self.split.get_second_size(), 410)
+        self.split.hide_first()
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 0)
+        self.assertEqual(self.split.get_second_size(), 600)
+        self.split.show_first()
+        self.app.update()
+        self.assertEqual(self.split.get_first_size(), 180)
+        self.assertEqual(self.split.get_second_size(), 410)
+
+    def test_tres_pontinhos(self):
+        self.app.update()
+        self.assertEqual(len(self.split._divider.find_all()), 3)
 
 
 def _destruir_app(app) -> None:
