@@ -145,6 +145,8 @@ No Linux, os testes gráficos precisam de um display virtual:
 xvfb-run -a python -m unittest discover -s tests -v
 ```
 
+Publicação no PyPI: consulte [PUBLISHING.md](PUBLISHING.md).
+
 ## Licença
 
 MIT. Consulte [LICENSE](LICENSE).
