@@ -5,7 +5,9 @@ A resizable two-pane widget for [CustomTkinter](https://github.com/TomSchimansky
 It provides a draggable divider with three grip dots, double-click reset,
 minimum pane sizes and Dark/Light appearance support.
 
-![Demo do CTkSplitPane](https://raw.githubusercontent.com/MikaelGois/ctk-split-pane/main/docs/demo.png)
+[Português](https://github.com/MikaelGois/ctk-split-pane/blob/main/README.pt-BR.md) | **English**
+
+![CTkSplitPane demo](https://raw.githubusercontent.com/MikaelGois/ctk-split-pane/main/docs/demo.png)
 
 ```text
 ┌──────────────────────┬───────────────┐
@@ -17,13 +19,13 @@ minimum pane sizes and Dark/Light appearance support.
                  drag to resize
 ```
 
-## Instalação
+## Installation
 
 ```bash
 pip install ctk-split-pane
 ```
 
-## Uso
+## Usage
 
 ```python
 import customtkinter as ctk
@@ -36,11 +38,11 @@ app.geometry("900x600")
 
 split = CTkSplitPane(
     app,
-    orientation="horizontal",   # ou "vertical"
-    initial=280,                # tamanho inicial do segundo painel
-    default=280,                # tamanho restaurado no duplo clique
-    min_first=400,              # mínimo do primeiro painel
-    min_second=220,             # mínimo do segundo painel
+    orientation="horizontal",   # or "vertical"
+    initial=280,                # initial size of the second pane
+    default=280,                # size restored by double-click
+    min_first=400,              # minimum size of the first pane
+    min_second=220,             # minimum size of the second pane
 )
 split.pack(fill="both", expand=True, padx=10, pady=10)
 
@@ -53,66 +55,68 @@ right.pack(fill="both", expand=True)
 app.mainloop()
 ```
 
-O conteúdo de cada painel deve ser criado dentro de `split.first` / `split.second` (ou dos aliases `split.pane_a` / `split.pane_b`).
+The content of each pane must be created inside `split.first` / `split.second`
+(or the aliases `split.pane_a` / `split.pane_b`).
 
-## Recursos
+## Features
 
-- Orientação horizontal e vertical.
-- Divisor arrastável.
-- Três pontinhos verticais (ou horizontais) como indicador visual.
-- Cursor de redimensionamento.
-- Duplo clique restaura o tamanho padrão.
-- Limite mínimo para cada painel.
-- O segundo painel nunca fica menor que `min_second`.
-- O primeiro painel mantém `min_first`; o segundo é limitado ao espaço disponível.
-- Ocultar/mostrar o segundo painel preservando o tamanho atual.
-- Cores e tema integrados ao CustomTkinter; aceita cores fixas ou tuplas `(light, dark)`.
-- Callbacks `on_resize` e `on_reset`.
-- Navegação por teclado no divisor: setas e `Home` (quando o divisor tem foco).
-- Sem dependências além de `customtkinter`.
+- Horizontal and vertical orientation.
+- Draggable divider.
+- Three vertical (or horizontal) grip dots as a visual indicator.
+- Resize cursor.
+- Double-click restores the default size.
+- Minimum size for each pane.
+- The second pane is never smaller than `min_second`.
+- The first pane keeps `min_first`; the second is limited to the available space.
+- Hide/show the second pane while preserving its current size.
+- Colors and theme integrated with CustomTkinter; accepts fixed colors or
+  `(light, dark)` tuples.
+- `on_resize` and `on_reset` callbacks.
+- Keyboard navigation on the divider: arrow keys and `Home` (when focused).
+- No dependencies other than `customtkinter`.
 
 ## API
 
 ### `CTkSplitPane(master, **options)`
 
-| Opção | Padrão | Descrição |
+| Option | Default | Description |
 |---|---|---|
-| `orientation` | `"horizontal"` | `"horizontal"` ou `"vertical"`. |
-| `initial` | `default` | Tamanho inicial do segundo painel. |
-| `default` | `250` | Tamanho restaurado por `reset()`/duplo clique. |
-| `min_first` | `120` | Tamanho mínimo do primeiro painel. |
-| `min_second` | `120` | Tamanho mínimo do segundo painel. |
-| `divider_width` | `10` | Espessura do divisor. |
-| `grip` | `"dots"` | `"dots"`, `"line"` ou `"none"`. |
-| `divider_color` | `("#d9d9d9", "#3a3a3a")` | Cor do divisor (str ou `(light, dark)`). |
-| `grip_color` | `("#8a8a8a", "#9a9a9a")` | Cor dos pontinhos. |
-| `hover_color` | `("#c8c8c8", "#4a4a4a")` | Cor do divisor com o mouse em cima. |
-| `cursor` | automático | Cursor do divisor. |
-| `on_resize` | `None` | Chamado com o novo tamanho do segundo painel. |
-| `on_reset` | `None` | Chamado após um reset. |
-| `first_pane_kwargs` | `None` | Opções extras para o `CTkFrame` do primeiro painel. |
-| `second_pane_kwargs` | `None` | Opções extras para o `CTkFrame` do segundo painel. |
+| `orientation` | `"horizontal"` | `"horizontal"` or `"vertical"`. |
+| `initial` | `default` | Initial size of the second pane. |
+| `default` | `250` | Size restored by `reset()`/double-click. |
+| `min_first` | `120` | Minimum size of the first pane. |
+| `min_second` | `120` | Minimum size of the second pane. |
+| `divider_width` | `10` | Divider thickness. |
+| `grip` | `"dots"` | `"dots"`, `"line"` or `"none"`. |
+| `divider_color` | `("#d9d9d9", "#3a3a3a")` | Divider color (str or `(light, dark)`). |
+| `grip_color` | `("#8a8a8a", "#9a9a9a")` | Grip color. |
+| `hover_color` | `("#c8c8c8", "#4a4a4a")` | Divider color on hover. |
+| `cursor` | automatic | Divider cursor. |
+| `on_resize` | `None` | Called with the new second-pane size. |
+| `on_reset` | `None` | Called after a reset. |
+| `first_pane_kwargs` | `None` | Extra options for the first pane `CTkFrame`. |
+| `second_pane_kwargs` | `None` | Extra options for the second pane `CTkFrame`. |
 
-### Métodos
+### Methods
 
-| Método | Descrição |
+| Method | Description |
 |---|---|
-| `set_second_size(size)` | Define o tamanho do segundo painel (respeitando os limites). |
-| `get_second_size()` | Retorna o tamanho atual do segundo painel. |
-| `reset()` | Restaura o tamanho padrão. |
-| `hide_second()` | Oculta o segundo painel e o divisor. |
-| `show_second()` | Mostra o segundo painel na última posição. |
-| `toggle_second()` | Alterna entre oculto e visível. |
-| `set_default_size(size)` | Altera o tamanho padrão. |
-| `set_min_second(size)` | Altera o mínimo do segundo painel. |
-| `set_min_first(size)` | Altera o mínimo do primeiro painel. |
-| `is_second_visible` | Propriedade booleana. |
-| `first` / `second` | Frames internos onde o conteúdo deve ser criado. |
-| `pane_a` / `pane_b` | Aliases de `first` / `second`. |
+| `set_second_size(size)` | Sets the second-pane size (within limits). |
+| `get_second_size()` | Returns the current second-pane size. |
+| `reset()` | Restores the default size. |
+| `hide_second()` | Hides the second pane and divider. |
+| `show_second()` | Shows the second pane at its previous position. |
+| `toggle_second()` | Toggles hidden/visible. |
+| `set_default_size(size)` | Changes the default size. |
+| `set_min_second(size)` | Changes the second-pane minimum. |
+| `set_min_first(size)` | Changes the first-pane minimum. |
+| `is_second_visible` | Boolean property. |
+| `first` / `second` | Internal frames where content should be created. |
+| `pane_a` / `pane_b` | Aliases for `first` / `second`. |
 
-## Tema
+## Theming
 
-As cores podem ser strings ou tuplas `(light, dark)`:
+Colors can be strings or `(light, dark)` tuples:
 
 ```python
 CTkSplitPane(
@@ -123,10 +127,10 @@ CTkSplitPane(
 )
 ```
 
-O widget acompanha `ctk.set_appearance_mode("light"/"dark")` automaticamente.
-As cores padrão são neutras; o consumidor pode passar a paleta do seu app.
+The widget follows `ctk.set_appearance_mode("light"/"dark")` automatically.
+Default colors are neutral; consumers can pass their own palette.
 
-## Desenvolvimento
+## Development
 
 ```bash
 git clone https://github.com/MikaelGois/ctk-split-pane.git
@@ -139,14 +143,14 @@ python examples/demo.py
 python -m unittest discover -s tests -v
 ```
 
-No Linux, os testes gráficos precisam de um display virtual:
+On Linux, the graphical tests need a virtual display:
 
 ```bash
 xvfb-run -a python -m unittest discover -s tests -v
 ```
 
-Publicação no PyPI: consulte [PUBLISHING.md](PUBLISHING.md).
+Release process: see [PUBLISHING.md](PUBLISHING.md) (Portuguese).
 
-## Licença
+## License
 
-MIT. Consulte [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
